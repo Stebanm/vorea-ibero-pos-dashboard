@@ -1,0 +1,527 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme {
+    /* Plus Jakarta Sans — cargada en app/layout.tsx via next/font */
+    --font-sans: var(--font-jakarta), -apple-system, BlinkMacSystemFont,
+        "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+
+    /* ─── Primary ─────────────────────────────────────── */
+    --color-primary-lighter: #EBD6FD;
+    --color-primary-light: #B985F4;
+    --color-primary-main: #7635DC;
+    --color-primary-dark: #431A9E;
+    --color-primary-darker: #200A69;
+
+    /* ─── Secondary ───────────────────────────────────── */
+    --color-secondary-lighter: #EFD6FF;
+    --color-secondary-light: #C684FF;
+    --color-secondary-main: #8E33FF;
+    --color-secondary-dark: #5119B7;
+    --color-secondary-darker: #27097A;
+
+    /* ─── Neutral ─────────────────────────────────────── */
+    --color-white: #FFFFFF;
+    --color-neutral-50: #FCFDFD;
+    --color-neutral-100: #F9FAFB;
+    --color-neutral-200: #F4F6F8;
+    --color-neutral-300: #DFE3E8;
+    --color-neutral-400: #C4CDD5;
+    --color-neutral-500: #919EAB;
+    --color-neutral-600: #637381;
+    --color-neutral-700: #454F5B;
+    --color-neutral-800: #1C252E;
+    --color-neutral-900: #141A21;
+
+    /* ─── Success ─────────────────────────────────────── */
+    --color-success-lighter: #D3FCD2;
+    --color-success-light: #77ED8B;
+    --color-success-main: #22C55E;
+    --color-success-dark: #118D57;
+    --color-success-darker: #065E49;
+
+    /* ─── Info ────────────────────────────────────────── */
+    --color-info-lighter: #CAFDEE;
+    --color-info-light: #61F3F3;
+    --color-info-main: #00B8D9;
+    --color-info-dark: #006C9C;
+    --color-info-darker: #003768;
+
+    /* ─── Warning ─────────────────────────────────────── */
+    --color-warning-lighter: #FFF5CC;
+    --color-warning-light: #FFD666;
+    --color-warning-main: #FFAB00;
+    --color-warning-dark: #B76E00;
+    --color-warning-darker: #7A4100;
+
+    /* ─── Error ───────────────────────────────────────── */
+    --color-error-lighter: #FFE9D5;
+    --color-error-light: #FFAC82;
+    --color-error-main: #FF5630;
+    --color-error-dark: #B71D18;
+    --color-error-darker: #7A0916;
+
+    /* ══════════════════════════════════════════════════════════════════
+       DESIGN SYSTEM — escala xs…2xl
+
+       Estas variables son la fuente de verdad de todo lo que solo sirve
+       para pintar: tipografía, radios y sombras. Tailwind genera una
+       utilidad por cada una (`text-body-md`, `rounded-lg`, `shadow-lg`),
+       así que NO se duplican en `src/tokens/`: allí solo viven las
+       recetas (qué token usa cada componente) y los valores que
+       JavaScript necesita como número.
+
+       El espaciado es la excepción y se queda en `tokens/spacing.tokens.ts`
+       como escala numérica de Tailwind (`p-3`, `gap-2`). Declararlo aquí
+       como `--spacing-xs…2xl` parece lo natural, pero ese namespace lo
+       comparten `w-*` y `max-w-*`, que resuelven contra la escala de
+       contenedores: al nombrarlo con la escala de camiseta, `max-w-sm`
+       pasa de 24rem a 8px y `w-xs` de 20rem a 4px, en silencio y en todo
+       el proyecto. No compensa.
+
+       Para leerlas desde canvas o Chart.js: `readCssVariable()` de
+       `lib/theme.ts`, igual que con los colores.
+       ══════════════════════════════════════════════════════════════════ */
+
+    /* ─── Tipografía: display ─────────────────────────── */
+    /* Cifras protagonistas y estados vacíos grandes. */
+    --text-display-lg: 48px;
+    --text-display-lg--line-height: 56px;
+    --text-display-lg--font-weight: 700;
+    --text-display-lg--letter-spacing: -0.02em;
+
+    --text-display-md: 40px;
+    --text-display-md--line-height: 48px;
+    --text-display-md--font-weight: 700;
+    --text-display-md--letter-spacing: -0.02em;
+
+    --text-display-sm: 32px;
+    --text-display-sm--line-height: 40px;
+    --text-display-sm--font-weight: 700;
+    --text-display-sm--letter-spacing: -0.02em;
+
+    /* ─── Tipografía: titulares ───────────────────────── */
+    /* Interlineado apretado (≈1.2) y tracking negativo: a 30px o más las
+       letras se ven separadas y hay que cerrarlas.                      */
+    --text-h1: 36px;
+    --text-h1--line-height: 44px;
+    --text-h1--font-weight: 700;
+    --text-h1--letter-spacing: -0.02em;
+
+    --text-h2: 30px;
+    --text-h2--line-height: 38px;
+    --text-h2--font-weight: 700;
+    --text-h2--letter-spacing: -0.02em;
+
+    --text-h3: 24px;
+    --text-h3--line-height: 32px;
+    --text-h3--font-weight: 600;
+    --text-h3--letter-spacing: -0.01em;
+
+    --text-h4: 20px;
+    --text-h4--line-height: 28px;
+    --text-h4--font-weight: 600;
+    --text-h4--letter-spacing: -0.01em;
+
+    --text-h5: 18px;
+    --text-h5--line-height: 26px;
+    --text-h5--font-weight: 600;
+    --text-h5--letter-spacing: 0em;
+
+    --text-h6: 16px;
+    --text-h6--line-height: 24px;
+    --text-h6--font-weight: 600;
+    --text-h6--letter-spacing: 0em;
+
+    /* ─── Tipografía: subtítulos ──────────────────────── */
+    /* Apoyo de un título o cabecera de tarjeta: cuerpo en semibold. */
+    --text-subtitle-lg: 16px;
+    --text-subtitle-lg--line-height: 24px;
+    --text-subtitle-lg--font-weight: 600;
+    --text-subtitle-lg--letter-spacing: 0em;
+
+    --text-subtitle-md: 14px;
+    --text-subtitle-md--line-height: 22px;
+    --text-subtitle-md--font-weight: 600;
+    --text-subtitle-md--letter-spacing: 0em;
+
+    --text-subtitle-sm: 13px;
+    --text-subtitle-sm--line-height: 20px;
+    --text-subtitle-sm--font-weight: 600;
+    --text-subtitle-sm--letter-spacing: 0em;
+
+    /* ─── Tipografía: cuerpo ──────────────────────────── */
+    /* Interlineado holgado (≈1.55): son párrafos, se leen en horizontal. */
+    --text-body-lg: 16px;
+    --text-body-lg--line-height: 26px;
+    --text-body-lg--font-weight: 400;
+    --text-body-lg--letter-spacing: 0em;
+
+    --text-body-md: 14px;
+    --text-body-md--line-height: 22px;
+    --text-body-md--font-weight: 400;
+    --text-body-md--letter-spacing: 0em;
+
+    --text-body-sm: 13px;
+    --text-body-sm--line-height: 20px;
+    --text-body-sm--font-weight: 400;
+    --text-body-sm--letter-spacing: 0em;
+
+    --text-body-xs: 12px;
+    --text-body-xs--line-height: 18px;
+    --text-body-xs--font-weight: 400;
+    --text-body-xs--letter-spacing: 0em;
+
+    /* ─── Tipografía: etiquetas de control ────────────── */
+    /* Interlineado corto a propósito: dentro de un control la altura la
+       fija el propio control y un leading alto descuadra el centrado.   */
+    --text-label-xl: 18px;
+    --text-label-xl--line-height: 24px;
+    --text-label-xl--font-weight: 500;
+    --text-label-xl--letter-spacing: 0em;
+
+    --text-label-lg: 16px;
+    --text-label-lg--line-height: 20px;
+    --text-label-lg--font-weight: 500;
+    --text-label-lg--letter-spacing: 0em;
+
+    --text-label-md: 14px;
+    --text-label-md--line-height: 20px;
+    --text-label-md--font-weight: 500;
+    --text-label-md--letter-spacing: 0em;
+
+    --text-label-sm: 12px;
+    --text-label-sm--line-height: 16px;
+    --text-label-sm--font-weight: 500;
+    --text-label-sm--letter-spacing: 0em;
+
+    --text-label-xs: 11px;
+    --text-label-xs--line-height: 16px;
+    --text-label-xs--font-weight: 500;
+    --text-label-xs--letter-spacing: 0em;
+
+    /* ─── Tipografía: auxiliares ──────────────────────── */
+    /* Ayudas, metadatos y notas al pie. */
+    --text-caption: 12px;
+    --text-caption--line-height: 18px;
+    --text-caption--font-weight: 400;
+    --text-caption--letter-spacing: 0em;
+
+    /* Rótulo de sección. Va siempre con `uppercase`: a 11px en mayúsculas
+       y sin tracking abierto se leería como un bloque macizo.           */
+    --text-overline: 11px;
+    --text-overline--line-height: 16px;
+    --text-overline--font-weight: 700;
+    --text-overline--letter-spacing: 0.08em;
+
+    /* SKU e identificadores. Se acompaña de `font-mono`. */
+    --text-code: 13px;
+    --text-code--line-height: 20px;
+    --text-code--font-weight: 400;
+    --text-code--letter-spacing: 0em;
+
+    /* ─── Sombras ─────────────────────────────────────── */
+    /* Teñidas con el neutro de marca en vez de negro puro: sobre un panel
+       claro el negro ensucia y el gris azulado se integra.
+
+       Regla: las superficies estáticas (tarjetas, tablas) se separan con
+       borde, no con sombra. La sombra es para lo que flota por encima del
+       contenido — menús, popovers, drawers y modales.                   */
+    --shadow-xs: 0 1px 2px 0 rgb(16 24 40 / 0.05);
+    --shadow-sm: 0 1px 3px 0 rgb(16 24 40 / 0.10), 0 1px 2px -1px rgb(16 24 40 / 0.10);
+    --shadow-md: 0 4px 6px -1px rgb(16 24 40 / 0.10), 0 2px 4px -2px rgb(16 24 40 / 0.10);
+    --shadow-lg: 0 10px 15px -3px rgb(16 24 40 / 0.10), 0 4px 6px -4px rgb(16 24 40 / 0.10);
+    --shadow-xl: 0 20px 25px -5px rgb(16 24 40 / 0.10), 0 8px 10px -6px rgb(16 24 40 / 0.10);
+    --shadow-2xl: 0 25px 50px -12px rgb(16 24 40 / 0.25);
+
+    /* ─── Movimiento ──────────────────────────────────── */
+    /* Las duraciones viven en `tokens/motion.tokens.ts`: framer-motion las
+       necesita como número. Aquí solo las curvas que Tailwind no trae.  */
+    --ease-emphasized: cubic-bezier(0.2, 0, 0, 1.2);
+    --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+
+    /* Cuenta atrás de un aviso que se cierra solo: una barra que se vacía
+       de izquierda a derecha. Es la única animación del sistema cuya
+       duración NO se declara aquí — la pone quien la usa (`style`), porque
+       el tiempo que dura un aviso es una decisión de producto y llega como
+       número en tiempo de ejecución. Sin esa duración no se ve nada.
+
+       Se anima `transform` y no `width`: el ancho recalcula el layout en
+       cada fotograma; la escala la resuelve el compositor.               */
+    --animate-countdown: countdown linear forwards;
+
+    @keyframes countdown {
+        from {
+            transform: scaleX(1);
+        }
+
+        to {
+            transform: scaleX(0);
+        }
+    }
+
+    /* ─── Puntos de corte ─────────────────────────────── */
+    /* Los demás son los de Tailwind. Este añade la variante `xs:`, y su
+       gemelo en JS está en `tokens/layout.tokens.ts` (BREAKPOINT).      */
+    --breakpoint-xs: 30rem;
+}
+
+@theme inline {
+    --font-heading: var(--font-sans);
+    --color-sidebar-ring: var(--sidebar-ring);
+    --color-sidebar-border: var(--sidebar-border);
+    --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+    --color-sidebar-accent: var(--sidebar-accent);
+    --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+    --color-sidebar-primary: var(--sidebar-primary);
+    --color-sidebar-foreground: var(--sidebar-foreground);
+    --color-sidebar: var(--sidebar);
+    --color-chart-5: var(--chart-5);
+    --color-chart-4: var(--chart-4);
+    --color-chart-3: var(--chart-3);
+    --color-chart-2: var(--chart-2);
+    --color-chart-1: var(--chart-1);
+    --color-ring: var(--ring);
+    --color-input: var(--input);
+    --color-border: var(--border);
+    --color-destructive: var(--destructive);
+    --color-accent-foreground: var(--accent-foreground);
+    --color-accent: var(--accent);
+    --color-muted-foreground: var(--muted-foreground);
+    --color-muted: var(--muted);
+    --color-secondary-foreground: var(--secondary-foreground);
+    --color-secondary: var(--secondary);
+    --color-primary-foreground: var(--primary-foreground);
+    --color-primary: var(--primary);
+    --color-popover-foreground: var(--popover-foreground);
+    --color-popover: var(--popover);
+    --color-card-foreground: var(--card-foreground);
+    --color-card: var(--card);
+    --color-foreground: var(--foreground);
+    --color-background: var(--background);
+    /* ─── Radios ──────────────────────────────────────── */
+    /* Escala del sistema: el nombre del token ES el nombre de la utilidad
+       (`RADIUS_SEMANTIC.control` → `rounded-lg`). Antes se derivaban de
+       `--radius` con `calc()`; se fijan explícitos porque el design system
+       manda sobre la variable, no al revés. Los valores son los mismos que
+       producía el `calc()`, así que nada cambia de aspecto.
+
+       `--radius` se conserva junto al resto del bloque heredado de shadcn:
+       ya no la lee ningún componente —`src/components/ui` desapareció al
+       migrar el `alert`—, y se poda con las demás. Ver `docs/tailwind.md`. */
+    --radius-xs: 4px;
+    --radius-sm: 6px;
+    --radius-md: 8px;
+    --radius-lg: 10px;
+    --radius-xl: 14px;
+    --radius-2xl: 18px;
+}
+
+:root {
+    --background: oklch(1 0 0);
+    --foreground: oklch(0.145 0 0);
+    --card: oklch(1 0 0);
+    --card-foreground: oklch(0.145 0 0);
+    --popover: oklch(1 0 0);
+    --popover-foreground: oklch(0.145 0 0);
+    --primary: oklch(0.205 0 0);
+    --primary-foreground: oklch(0.985 0 0);
+    --secondary: oklch(0.97 0 0);
+    --secondary-foreground: oklch(0.205 0 0);
+    --muted: oklch(0.97 0 0);
+    /* 0.52 en vez de 0.556: garantiza AA (4.5:1) tanto sobre --background
+       como sobre --muted (campos rellenos). 5.5:1 y 5.05:1 respectivamente. */
+    --muted-foreground: oklch(0.52 0 0);
+    --accent: oklch(0.97 0 0);
+    --accent-foreground: oklch(0.205 0 0);
+    --destructive: oklch(0.577 0.245 27.325);
+    --border: oklch(0.922 0 0);
+    --input: oklch(0.922 0 0);
+    --ring: oklch(0.708 0 0);
+    --chart-1: oklch(0.87 0 0);
+    --chart-2: oklch(0.556 0 0);
+    --chart-3: oklch(0.439 0 0);
+    --chart-4: oklch(0.371 0 0);
+    --chart-5: oklch(0.269 0 0);
+    --radius: 0.625rem;
+    --sidebar: oklch(0.985 0 0);
+    --sidebar-foreground: oklch(0.145 0 0);
+    --sidebar-primary: oklch(0.205 0 0);
+    --sidebar-primary-foreground: oklch(0.985 0 0);
+    --sidebar-accent: oklch(0.97 0 0);
+    --sidebar-accent-foreground: oklch(0.205 0 0);
+    --sidebar-border: oklch(0.922 0 0);
+    --sidebar-ring: oklch(0.708 0 0);
+}
+
+.dark {
+    --background: oklch(0.145 0 0);
+    --foreground: oklch(0.985 0 0);
+    --card: oklch(0.205 0 0);
+    --card-foreground: oklch(0.985 0 0);
+    --popover: oklch(0.205 0 0);
+    --popover-foreground: oklch(0.985 0 0);
+    --primary: oklch(0.922 0 0);
+    --primary-foreground: oklch(0.205 0 0);
+    --secondary: oklch(0.269 0 0);
+    --secondary-foreground: oklch(0.985 0 0);
+    --muted: oklch(0.269 0 0);
+    --muted-foreground: oklch(0.708 0 0);
+    --accent: oklch(0.269 0 0);
+    --accent-foreground: oklch(0.985 0 0);
+    --destructive: oklch(0.704 0.191 22.216);
+    --border: oklch(1 0 0 / 10%);
+    --input: oklch(1 0 0 / 15%);
+    --ring: oklch(0.556 0 0);
+    --chart-1: oklch(0.87 0 0);
+    --chart-2: oklch(0.556 0 0);
+    --chart-3: oklch(0.439 0 0);
+    --chart-4: oklch(0.371 0 0);
+    --chart-5: oklch(0.269 0 0);
+    --sidebar: oklch(0.205 0 0);
+    --sidebar-foreground: oklch(0.985 0 0);
+    --sidebar-primary: oklch(0.488 0.243 264.376);
+    --sidebar-primary-foreground: oklch(0.985 0 0);
+    --sidebar-accent: oklch(0.269 0 0);
+    --sidebar-accent-foreground: oklch(0.985 0 0);
+    --sidebar-border: oklch(1 0 0 / 10%);
+    --sidebar-ring: oklch(0.556 0 0);
+}
+
+/* ─── Utilidades del sistema ────────────────────────────────────────────────
+   Lo que Tailwind no trae y el design system necesita como clase, para no
+   escribirlo como valor arbitrario en cada componente.                      */
+
+/* Congela una animación en el fotograma actual sin reiniciarla al reanudar.
+   La usa la cuenta atrás de las alertas cuando el puntero se posa encima:
+   pausar la barra y pausar el temporizador son la misma decisión —quien está
+   leyendo el aviso no puede quedarse a medias— y así las dos se ven iguales. */
+@utility animation-paused {
+    animation-play-state: paused;
+}
+
+/* Toma el radio del elemento padre. La usa el avatar para que la imagen, las
+   iniciales y el borde sigan la forma de la raíz, así la forma redonda o
+   cuadrada se decide en un solo lugar. */
+@utility rounded-inherit {
+    border-radius: inherit;
+}
+
+/* Barra de scroll fina y discreta, igual en todos los navegadores. Pista
+   transparente y un pulgar de 4px que se aclara en reposo y se oscurece
+   cuando el puntero entra al contenedor, para que se note sin robar la vista.
+
+   Firefox solo entiende las propiedades estándar, y van dentro de @supports a
+   propósito: Chrome 121+ también las entiende y, en cuanto las ve, ignora los
+   pseudoelementos ::-webkit-scrollbar. Su `thin` es bastante más grueso que
+   4px y trae flechas en Windows. */
+@utility scrollbar-subtle {
+    &::-webkit-scrollbar {
+        width: 4px;
+        height: 4px;
+    }
+
+    &::-webkit-scrollbar-track {
+        background: transparent;
+    }
+
+    &::-webkit-scrollbar-thumb {
+        border-radius: 9999px;
+        background-color: var(--color-neutral-300);
+    }
+
+    &:hover::-webkit-scrollbar-thumb,
+    &:focus-within::-webkit-scrollbar-thumb {
+        background-color: var(--color-neutral-400);
+    }
+
+    &::-webkit-scrollbar-thumb:hover {
+        background-color: var(--color-neutral-500);
+    }
+
+    &::-webkit-scrollbar-button {
+        display: none;
+    }
+
+    @supports not selector(::-webkit-scrollbar) {
+        scrollbar-width: thin;
+        scrollbar-color: var(--color-neutral-300) transparent;
+
+        &:hover,
+        &:focus-within {
+            scrollbar-color: var(--color-neutral-400) transparent;
+        }
+    }
+}
+
+/*
+ * Ancho del sidebar en escritorio. Lo escribe framer-motion en cada fotograma
+ * mientras el panel se pliega o se despliega, sobre el propio panel y sobre el
+ * contenedor de la página. Se registra sin herencia porque así cambiarla no
+ * obliga al navegador a recalcular el estilo de toda la página que cuelga del
+ * contenedor, solo el de los dos elementos que la usan. El valor inicial es
+ * `SIDEBAR.width`.
+ */
+@property --sidebar-width {
+    syntax: "<length>";
+    inherits: false;
+    initial-value: 256px;
+}
+
+/*
+ * Impresión de la comanda por el navegador.
+ *
+ * La comanda sale por QZ Tray; esto es el respaldo cuando QZ Tray no está
+ * abierto. Al imprimir solo queda a la vista lo marcado con `data-print-root`,
+ * que es la comanda pintada en HTML (`KitchenTicketPrintout`). Va aquí y no en
+ * el componente porque hay que esconder a sus hermanos: la comanda se monta
+ * como hijo directo del body y lo demás —la app y el portal del modal desde
+ * el que se imprime— cuelga también de ahí.
+ *
+ * La página no fija un tamaño: el largo de un rollo térmico lo decide el
+ * driver de la impresora, y forzar uno corta el ticket o deja papel en blanco.
+ * Solo se quitan los márgenes para que el ticket aproveche el ancho del rollo.
+ *
+ * `html` y `body` vuelven a cero porque el ticket mide su ancho contra ellos:
+ * cualquier relleno o ancho mínimo que traigan de la app lo empuja hacia el
+ * borde del papel. También se les quita lo que deja el bloqueo de scroll del
+ * modal o del panel desde el que se imprime: el hueco de la barra le resta
+ * ancho a la tira, y el alto fijo con `overflow: hidden` estorba al paginar.
+ * Todo va con `!important` porque ese bloqueo escribe estilos en línea.
+ */
+@page {
+    margin: 0;
+}
+
+@media print {
+    html,
+    body {
+        width: auto !important;
+        min-width: 0 !important;
+        height: auto !important;
+        min-height: 0 !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        overflow: visible !important;
+        scrollbar-gutter: auto !important;
+    }
+
+    body > :not([data-print-root]) {
+        display: none !important;
+    }
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+    }
+  body {
+    @apply bg-background text-foreground;
+    }
+  html {
+    @apply font-sans;
+    }
+}

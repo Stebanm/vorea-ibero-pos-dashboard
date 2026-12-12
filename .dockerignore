@@ -1,0 +1,47 @@
+# Lo que no debe entrar al contexto del build. Mientras más chico, más rápido
+# sube a Docker y menos capas se invalidan por archivos que no importan.
+
+# Dependencias y salidas: se generan dentro de la imagen
+node_modules
+.pnpm-store
+.next
+out
+build
+coverage
+*.tsbuildinfo
+next-env.d.ts
+
+# Variables de entorno: los secretos no viajan en la imagen. Las públicas
+# entran como --build-arg y las de servidor con -e al arrancar.
+.env
+.env.*
+
+# Control de versiones y editores
+.git
+.gitignore
+.gitattributes
+.vscode
+.idea
+.DS_Store
+*.pem
+
+# Herramientas locales
+.claude
+.playwright-mcp
+.vercel
+
+# Documentación: no la necesita el build
+docs
+*.md
+
+# Logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnpm-debug.log*
+
+# Los propios archivos de Docker
+Dockerfile*
+.dockerignore
+docker-compose*.yml
+compose*.yml
