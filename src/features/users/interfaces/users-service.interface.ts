@@ -58,6 +58,12 @@ export interface UsersService {
         config?: HttpRequestConfig
     ): Promise<ApiEnvelope<null>>;
 
+    /** Borra al usuario. El backend lo rechaza si ya tiene historial. */
+    delete(
+        userId: string,
+        config?: HttpRequestConfig
+    ): Promise<ApiEnvelope<null>>;
+
     /** El catálogo de roles del sistema, de donde sale el `rolId` del alta. */
     roles(config?: HttpRequestConfig): Promise<UserRol[]>;
 }

@@ -159,6 +159,12 @@ export function createUsersService(http: HttpClient): UsersService {
         changePassword: (payload: ChangeUserPasswordParams, config: HttpRequestConfig | undefined): Promise<ApiEnvelope<null>> =>
             http.patch<null>(ENDPOINTS.USERS_PASSWORD, payload, config),
 
+        // El id va en el cuerpo, como en la edición. Si el usuario tiene
+        // historial el backend responde 1218 y el aviso de error lo pone el
+        // `MutationCache` con el mensaje del sobre.
+        delete: (userId: string, config: HttpRequestConfig | undefined): Promise<ApiEnvelope<null>> =>
+            http.delete<null>(ENDPOINTS.USERS_DELETE, { userId }, config),
+
         // El catálogo no pagina: llega entero, con todos los roles del sistema.
         roles: async (config: HttpRequestConfig | undefined): Promise<UserRol[]> => {
             const { content } = await http.get<UserRolApiResponse[] | null>(

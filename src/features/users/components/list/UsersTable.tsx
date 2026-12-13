@@ -135,6 +135,7 @@ const userColumns: ColumnDef<UserList>[] = [
 interface UsersTableProps {
     users: UserList[];
     onEditUser: (user: UserList) => void;
+    onDeleteUser: (user: UserList) => void;
     /** Qué decir cuando no hay filas. Cambia según haya filtros puestos. */
     emptyMessage: string;
     className?: string;
@@ -144,6 +145,7 @@ interface UsersTableProps {
 export default function UsersTable({
     users,
     onEditUser,
+    onDeleteUser,
     emptyMessage,
     className,
 }: UsersTableProps) {
@@ -171,6 +173,18 @@ export default function UsersTable({
                             })}
                             title={USER_TABLE_COPY.edit}
                             onClick={() => onEditUser(user)}
+                        />
+
+                        <GenericButton
+                            type="button"
+                            variant="danger"
+                            size="sm"
+                            icon={ICON_TOKENS.DELETE}
+                            aria-label={formatMessage(USER_TABLE_COPY.deleteUser, {
+                                name: formatUserFullName(user) || user.userName,
+                            })}
+                            title={USER_TABLE_COPY.delete}
+                            onClick={() => onDeleteUser(user)}
                         />
                     </div>
                 )}

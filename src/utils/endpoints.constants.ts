@@ -180,6 +180,13 @@ export const ENDPOINTS = {
     USERS_PASSWORD: "user/password",
 
     /**
+     * Eliminación definitiva de un usuario (HU18). El id viaja en el cuerpo.
+     * Si ya tiene cajas, órdenes o pagos a su nombre responde 1218 y sugiere
+     * desactivarlo; si alguien intenta eliminarse a sí mismo, 1219.
+     */
+    USERS_DELETE: "user/delete",
+
+    /**
      * Catálogo de roles (`rolId`, `code`, `name`). Es global, no depende del
      * negocio, y es de donde sale el `rolId` que pide el alta.
      */

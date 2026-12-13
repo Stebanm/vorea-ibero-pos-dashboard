@@ -3,15 +3,16 @@
 import { useRouter } from "next/navigation";
 import * as React from "react";
 
-import { PageHeader, Pagination, StatusBadge } from "@/components";
-import { messages } from "@/messages";
+import { ConfirmDialog, PageHeader, Pagination, StatusBadge } from "@/components";
+import { formatMessage, messages } from "@/messages";
 
 import { UsersTable, UsersToolbar } from "../components";
-import { useUsers } from "../hooks";
+import { useDeleteUser, useUsers } from "../hooks";
 import type { UserList } from "../interfaces";
 import {
     USER_CREATE_HREF,
     formatUserCount,
+    formatUserFullName,
     getUserEmptyMessage,
     getUserEditHref,
 } from "../libs";
@@ -32,6 +33,12 @@ import {
  */
 export default function Users() {
     const users = useUsers();
+    const deleteUser = useDeleteUser();
+
+    // El usuario a eliminar se guarda aparte de si el diálogo está abierto,
+    // para que el diálogo no se quede sin texto mientras se cierra.
+    const [deleteTarget, setDeleteTarget] = React.useState<UserList | null>(null);
+    const [isDeleteOpen, setIsDeleteOpen] = React.useState(false);
 
     // Esta pantalla no filtra nada: el backend devuelve la página ya filtrada y
     // el hook mueve texto, estado y página a la vez. Aquí sólo se enchufan los
@@ -52,6 +59,25 @@ export default function Users() {
     const handleEditUser = React.useCallback((user: UserList) => {
         router.push(getUserEditHref(user.id));
     }, [router]);
+
+
+    // La fila solo avisa de la intención; borrar es irreversible, así que
+    // antes de llamar al servicio se pide confirmación.
+    const handleDeleteUser = React.useCallback((user: UserList) => {
+        setDeleteTarget(user);
+        setIsDeleteOpen(true);
+    }, []);
+
+
+    // El diálogo se cierra al confirmar, sin esperar al backend: la espera la
+    // muestra el loader global y el resultado llega como aviso. Si el usuario
+    // tiene historial, el aviso es el 1218 que sugiere desactivarlo.
+    const handleDeleteConfirm = () => {
+        if (!deleteTarget) return;
+
+        setIsDeleteOpen(false);
+        deleteUser.mutate(deleteTarget.id);
+    };
 
 
     return (
@@ -87,6 +113,7 @@ export default function Users() {
                 <UsersTable
                     users={users.data}
                     onEditUser={handleEditUser}
+                    onDeleteUser={handleDeleteUser}
                     emptyMessage={getUserEmptyMessage({
                         isPending: users.isLoading,
                         isError: users.isError,
@@ -112,6 +139,21 @@ export default function Users() {
                     />
                 )}
             </section>
+
+            {deleteTarget && (
+                <ConfirmDialog
+                    open={isDeleteOpen}
+                    onOpenChange={setIsDeleteOpen}
+                    title={userPageCopy.delete.title}
+                    description={formatMessage(userPageCopy.delete.description, {
+                        name: formatUserFullName(deleteTarget) || deleteTarget.userName,
+                    })}
+                    confirmLabel={userPageCopy.delete.confirm}
+                    cancelLabel={userPageCopy.delete.cancel}
+                    onConfirm={handleDeleteConfirm}
+                    loading={deleteUser.isPending}
+                />
+            )}
         </div>
     );
 }
